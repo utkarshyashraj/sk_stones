@@ -90,7 +90,7 @@
       "kind": "collection",
       "legacySource": "granites",
       "title": "Indian Granites | Flooring & Countertop Slabs | S K Stones India",
-      "description": "Hard-wearing Indian granite slabs for flooring, countertops and commercial spaces, in polished, leather and flamed finishes. Supply and installation in Bengaluru.",
+      "description": "Hard-wearing Indian granite slabs for flooring, countertops and commercial spaces, in polished and leather finishes. Supply and installation in Bengaluru.",
       "hero": {
         "eyebrow": "Granites",
         "heading": "Exquisite Indian Granites",
@@ -142,7 +142,7 @@
       "kind": "collection",
       "legacySource": "cnc-stone-work",
       "title": "CNC Stone Work & Inlay Work | S K Stones India",
-      "description": "CNC-carved stone patterns, jaali designs and marble, brass and slate inlay work, handcrafted by S K Stones India artisans for interiors and exteriors.",
+      "description": "CNC-carved stone patterns, floor medallions, brass inlay and sandstone art, handcrafted by S K Stones India artisans for interiors and exteriors.",
       "hero": {
         "eyebrow": "Stone Art",
         "heading": "CNC Stone Work & Inlay",
@@ -241,8 +241,8 @@
       "parent": "natural-stones",
       "kind": "collection",
       "legacySource": "kota-stones",
-      "title": "Kota Stone & Limestones | Tandur, Shabad, Kadpa | S K Stones India",
-      "description": "Kota stone and limestones including Tandur Blue, Shabad Yellow and Kadpa Black, in polished and leather finishes for pathways, courtyards and flooring.",
+      "title": "Kota Stone & Limestone | Polished & Leather | S K Stones India",
+      "description": "Kota stone and limestones including Kota Honey and Shabad Yellow, in polished, leather and natural finishes for pathways, courtyards and flooring.",
       "hero": {
         "eyebrow": "Natural Stones",
         "heading": "Kota Stone & Natural Limestones",
@@ -258,7 +258,7 @@
       "kind": "collection",
       "legacySource": "pebbles",
       "title": "Natural Pebbles for Landscaping | S K Stones India",
-      "description": "Smooth natural pebbles for landscaping, garden pathways, decorative surfaces and water features, graded and supplied by S K Stones India.",
+      "description": "Smooth natural pebbles and stone granules for landscaping, garden pathways, decorative surfaces and water features, supplied by S K Stones India.",
       "hero": {
         "eyebrow": "Natural Stones",
         "heading": "Authentic Earth Pebbles",
@@ -274,7 +274,7 @@
       "kind": "collection",
       "legacySource": "sand-stones",
       "title": "Indian Sandstones | Cladding, Paving & Flooring | S K Stones India",
-      "description": "Indian sandstones in warm, earthy tones for wall cladding, paving, flooring and landscaping, sourced for density and grain consistency by S K Stones India.",
+      "description": "Indian sandstones such as Dholpur, Yellow Fossil and Yellow Teak, in warm, earthy tones for wall cladding, paving, flooring and landscaping. S K Stones India.",
       "hero": {
         "eyebrow": "Natural Stones",
         "heading": "Indian Sandstones, Timeless Beauty",
@@ -324,7 +324,7 @@
       "kind": "collection",
       "legacySource": "quatrz-surfaces",
       "legacySlugs": ["quatrz-surfaces"],
-      "title": "Quartz Surfaces & Slabs | Stain-Resistant Countertops | S K Stones India",
+      "title": "Quartz Surfaces & Countertop Slabs | S K Stones India",
       "description": "Luxury quartz slabs in a wide range of colours and finishes: stain-resistant, hygienic and durable for residential and high-traffic spaces.",
       "hero": {
         "eyebrow": "Engineered Surfaces",
@@ -341,7 +341,7 @@
       "kind": "collection",
       "legacySource": "wall-claddings",
       "title": "Stone Wall Cladding | Interior & Exterior | S K Stones India",
-      "description": "Natural stone wall cladding for interior and exterior walls: ledgestone, split-face, river rock and more, in 44 styles from S K Stones India.",
+      "description": "Natural stone wall cladding in 44 styles for interior walls, exteriors and facades, adding texture and depth to homes and commercial buildings in Bengaluru.",
       "hero": {
         "eyebrow": "Wall Claddings",
         "heading": "Stone Cladding Collection",
@@ -358,7 +358,7 @@
       "parent": null,
       "kind": "hub",
       "legacySource": "tiles",
-      "title": "Tiles in Bengaluru | Vitrified & Stone-Look Collections | S K Stones India",
+      "title": "Tiles in Bengaluru | Vitrified & Stone-Look | S K Stones India",
       "description": "Seven tile collections — Brillo, Elezzo, Endless, Ittaca, Milagro, Stone and Subway — for floors, walls and high-traffic spaces, at S K Stones India.",
       "hero": {
         "eyebrow": "Tiles",

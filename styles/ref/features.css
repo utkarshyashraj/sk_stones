@@ -1630,3 +1630,119 @@
   background: var(--sk-glass);
   font: 600 0.9rem/1 var(--sk-font-body);
 }
+
+/* ---------- floating WhatsApp icon (every page) ---------- */
+:where([data-ref-root]) .sk-wa-fab {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+:where([data-ref-root]) .sk-wa-fab i {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+:where([data-ref-root]) .sk-wa-fab:hover,
+:where([data-ref-root]) .sk-wa-fab:focus-visible,
+:where([data-ref-root]) .sk-wa-fab[aria-expanded='true'] {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+:where([data-ref-root]) .sk-wa-fab:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 1024px) {
+  /* Just above the bottom bar on the left (the Saved pill is centred, back-to-top is right). */
+  :where([data-ref-root]) .sk-wa-fab {
+    left: 16px;
+    bottom: calc(var(--sk-nav-h) + 24px + env(safe-area-inset-bottom, 0px));
+    width: 52px;
+    height: 52px;
+  }
+}
+/* The office menu above the icon: same card as the header call menu, WhatsApp-green icons. */
+:where([data-ref-root]) .sk-call-menu.sk-wa-menu i {
+  background: #25d366;
+  color: #fff;
+  font-size: 1.1rem;
+}
+/* Out of the way while search, a panel or the lightbox is open. */
+:where([data-ref-root][data-sk-overlay]) .sk-wa-fab {
+  display: none;
+}
+@media print {
+  :where([data-ref-root]) .sk-wa-fab {
+    display: none;
+  }
+}
+
+/* ---------- header "Call Us Now" menu: one number per office ---------- */
+:where([data-ref-root]) .sk-call-menu {
+  position: fixed;
+  z-index: 10400;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 240px;
+  padding: 8px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius);
+  background: var(--sk-glass);
+  backdrop-filter: blur(24px) saturate(1.15);
+  box-shadow: var(--sk-shadow);
+  font-family: var(--sk-font-body);
+  animation: sk-pop 0.18s ease;
+}
+:where([data-ref-root]) .sk-call-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--sk-ink);
+  text-decoration: none;
+}
+:where([data-ref-root]) .sk-call-menu a:hover,
+:where([data-ref-root]) .sk-call-menu a:focus-visible {
+  background: rgba(201, 162, 39, 0.14);
+  color: var(--sk-ink);
+  outline: none;
+}
+:where([data-ref-root]) .sk-call-menu i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sk-gold-grad);
+  color: #1a1a1a;
+  font-size: 0.85rem;
+}
+:where([data-ref-root]) .sk-call-menu span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+:where([data-ref-root]) .sk-call-menu strong {
+  color: var(--sk-ink-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import '@/styles/ref/features.css';
 import { BackToTop } from './BackToTop';
+import { WhatsAppFab } from './WhatsAppFab';
 import { FeatureBoot } from './features/FeatureBoot';
 import { Footer, type FooterVariant } from './Footer';
 import { Header, type NavKey } from './Header';
@@ -37,6 +38,7 @@ export function RefShell({
       {footer ? <Footer variant={footer} /> : null}
       {backToTop ? <BackToTop /> : null}
       <MobileBottomNav active={tab} />
+      <WhatsAppFab />
       <FeatureBoot />
     </div>
   );
