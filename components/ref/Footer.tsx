@@ -1,4 +1,4 @@
-import { site, telHref } from '@/lib/site';
+import { site, telHref, telOf } from '@/lib/site';
 import { Fa } from './Fa';
 
 /**
@@ -46,6 +46,18 @@ export function Footer({ variant }: { variant: FooterVariant }) {
             <p>
               <Fa name="map-marker-alt" /> <span>{o.address}</span>
             </p>
+            <p>
+              <a href={telOf(o.phone.e164)}>
+                <Fa name="phone" /> {o.phone.display}
+              </a>
+            </p>
+            {o.email !== site.email ? (
+              <p>
+                <a href={`mailto:${o.email}`}>
+                  <Fa name="envelope" /> {o.email}
+                </a>
+              </p>
+            ) : null}
           </div>
         ))}
       </div>
