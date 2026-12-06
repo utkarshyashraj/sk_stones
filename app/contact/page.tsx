@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/ref/JsonLd';
 import { RefShell } from '@/components/ref/RefShell';
 import { pageMetadata } from '@/lib/ref-seo';
 import { faqPageLd, localBusinessLd } from '@/lib/seo';
-import { site, telHref, whatsappHref } from '@/lib/site';
+import { site, telOf, whatsappHref } from '@/lib/site';
 import '@/styles/ref/contact.css';
 
 export const metadata = pageMetadata('contact', '/contact');
@@ -13,7 +13,7 @@ export const metadata = pageMetadata('contact', '/contact');
 const quickAnswers = [
   {
     q: 'How quickly will I receive a quote?',
-    a: 'We typically respond within 24 hours on business days. For urgent projects, call or WhatsApp us directly at +91 70226 30994.',
+    a: 'We typically respond within 24 hours on business days. For urgent projects, call or WhatsApp Bengaluru on +91 70226 30994 or Hyderabad on +91 99726 30994.',
   },
   {
     q: 'What details should I include in my enquiry?',
@@ -56,7 +56,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4>Phone</h4>
-                      <a href={telHref}>{site.phone.display}</a>
+                      <a href={telOf(o.phone.e164)}>{o.phone.display}</a>
                     </div>
                   </div>
                   <div className="contact-block">
@@ -65,7 +65,24 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4>Email</h4>
-                      <a href={`mailto:${site.email}`}>{site.email}</a>
+                      <a href={`mailto:${o.email}`}>{o.email}</a>
+                    </div>
+                  </div>
+                  <div className="contact-block">
+                    <div className="contact-icon">
+                      <Fa name="whatsapp" />
+                    </div>
+                    <div>
+                      <h4>WhatsApp</h4>
+                      <a
+                        href={whatsappHref(`Hi S K Stones India (${o.city}), I have an enquiry.`, o.whatsapp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`WhatsApp ${o.city} on ${o.phone.display}`}
+                        data-track="whatsapp"
+                      >
+                        Chat on {o.phone.display}
+                      </a>
                     </div>
                   </div>
                   <div className="contact-block">

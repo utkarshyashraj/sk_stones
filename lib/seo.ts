@@ -11,6 +11,8 @@ export const jsonLdScript = (data: unknown) => ({ __html: JSON.stringify(data).r
  * LocalBusiness structured data, as the reference site's js/seo-schema.js declares it — rendered at build time
  * instead of injected by script. The image points at the self-hosted copy of the same photo.
  */
+const hyderabad = site.offices.find((o) => o.city === 'Hyderabad')!;
+
 export function localBusinessLd() {
   const img = getImage((refImages.images as Record<string, string>)['images/project-luxury-lobby.png']!);
   return {
@@ -45,6 +47,22 @@ export function localBusinessLd() {
       'https://www.google.com/maps/place/S+K+STONES+INDIA+PVT+LTD/@12.9350616,77.6283894,17z',
     ],
     areaServed: site.areaServed,
+    // The Hyderabad location, with its own phone and email (address as on the contact page).
+    department: {
+      '@type': 'LocalBusiness',
+      name: `${site.name} — Hyderabad`,
+      telephone: hyderabad.phone.e164,
+      email: hyderabad.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'ORR Service Rd, Vattinagulapally',
+        addressLocality: 'Hyderabad',
+        addressRegion: 'Telangana',
+        postalCode: '500075',
+        addressCountry: 'IN',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: 17.4125612, longitude: 78.2894052 },
+    },
   };
 }
 

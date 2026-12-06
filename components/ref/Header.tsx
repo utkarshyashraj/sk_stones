@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { productsMenu, servicesMenu } from '@/content/nav';
 import { withBase } from '@/lib/base-path';
-import { site, telHref } from '@/lib/site';
+import { site, telHref, telOf } from '@/lib/site';
 import { Fa } from './Fa';
+import { useAnchoredMenu } from './useAnchoredMenu';
 
 export type NavKey = 'home' | 'about' | 'services' | 'products' | 'projects' | 'contact' | null;
 
@@ -18,6 +19,16 @@ export function Header({ active, startScrolled = false }: { active: NavKey; star
   const [scrolled, setScrolled] = useState(startScrolled);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const ref = useRef<HTMLElement>(null);
+  // "Call Us Now" opens a small menu with both offices' numbers (fixed-positioned under the button,
+  // so the header grid the page stylesheets lay out is untouched). Without JS it dials Bengaluru.
+  const {
+    anchorRef: callRef,
+    menuRef: callMenuRef,
+    open: callOpen,
+    pos: callPos,
+    toggle: toggleCall,
+    close: closeCall,
+  } = useAnchoredMenu((r) => ({ top: r.bottom + 8, right: window.innerWidth - r.right }));
 
   useEffect(() => {
     if (startScrolled) return;
@@ -153,9 +164,37 @@ export function Header({ active, startScrolled = false }: { active: NavKey; star
           </button>
         </span>
       </nav>
-      <a href={telHref} className="header-cta">
+      <a
+        ref={callRef}
+        href={telHref}
+        className="header-cta"
+        aria-haspopup="true"
+        aria-expanded={callOpen}
+        aria-controls="sk-call-menu"
+        onClick={toggleCall}
+      >
         <Fa name="phone" /> Call Us Now
       </a>
+      {callOpen ? (
+        <div
+          ref={callMenuRef}
+          id="sk-call-menu"
+          className="sk-call-menu"
+          role="group"
+          aria-label="Call an office"
+          style={callPos}
+        >
+          {site.offices.map((o) => (
+            <a key={o.city} href={telOf(o.phone.e164)} data-track="call" onClick={closeCall}>
+              <Fa name="phone" />
+              <span>
+                <strong>{o.city === 'Bangalore' ? 'Bengaluru' : o.city}</strong>
+                {o.phone.display}
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : null}
       <button
         type="button"
         className="sk-header-icon sk-search-mobile"

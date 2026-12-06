@@ -56,6 +56,9 @@ export const site = {
   offices: [
     {
       city: 'Bangalore',
+      phone: { display: '+91 70226 30994', e164: '+917022630994' },
+      whatsapp: '917022630994',
+      email: 'info@skstonesindia.com',
       address:
         '627-628, 15th Main, 80 Feet Rd, 5th Cross, Koramangala 4th Block, Bengaluru, Karnataka 560034',
       mapEmbed: 'https://www.google.com/maps?cid=6923478744549710589&hl=en&z=17&output=embed',
@@ -63,6 +66,9 @@ export const site = {
     },
     {
       city: 'Hyderabad',
+      phone: { display: '+91 99726 30994', e164: '+919972630994' },
+      whatsapp: '919972630994',
+      email: 'info.hyd@skstonesindia.com',
       address: 'ORR Service Rd, Vattinagulapally, Hyderabad, Telangana 500075',
       mapEmbed: 'https://www.google.com/maps?q=17.4125612,78.2894052&hl=en&z=17&output=embed',
       mapTitle: 'S K Stones India — Hyderabad location',
@@ -75,9 +81,11 @@ export const site = {
 
 export const fullAddress = `${site.address.street}, Bengaluru, Karnataka ${site.address.postalCode}`;
 export const telHref = `tel:${site.phone.e164}`;
+export const telOf = (e164: string) => `tel:${e164}`;
 
-export function whatsappHref(message?: string): string {
-  const base = `https://wa.me/${site.whatsapp}`;
+/** WhatsApp chat link; the main (Bengaluru) number unless another, e.g. an office's, is given. */
+export function whatsappHref(message?: string, number: string = site.whatsapp): string {
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
