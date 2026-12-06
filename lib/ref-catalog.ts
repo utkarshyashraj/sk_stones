@@ -16,6 +16,9 @@ export interface RefCategory {
   name: string;
   kind: string;
   hasPage: boolean;
+  /** Search title and meta description, written per page (content/categories.json). */
+  title: string;
+  description: string;
   /** The reference page this category was taken from (its SEO tags live under that name). */
   legacySource: string | null;
   refPage: {
